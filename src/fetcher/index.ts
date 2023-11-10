@@ -1,0 +1,68 @@
+import axios, { AxiosError, AxiosRequestConfig, AxiosResponse } from 'axios'
+
+export type ResponseResult<T> = {
+  success: boolean
+  message?: string
+  data?: T | null
+}
+
+/**
+ * Custom axios POST method.
+ *
+ * @param url : api url
+ * @param data : post data
+ * @param config : axios config
+ *
+ * Type <T> : response type
+ * Type <D> : data type, normally Prisma.[...WhereInput]. Example Prisma.RoleWhereInput
+ *
+ * @returns ResponseResult<T>
+ */
+export const postAxios = async <T, D = undefined>(
+  url: string,
+  data?: D,
+  config?: AxiosRequestConfig<D>
+): Promise<ResponseResult<T>> => {
+
+  //todo: need add app check firebase to request
+  return await axios
+    .post<ResponseResult<T>, AxiosResponse<ResponseResult<T>>, D>(url, data, {
+      ...config,
+      headers: {
+        ...config?.headers,
+      }
+    })
+    .then(res => {
+      return res.data
+    })
+    .catch((error: AxiosError<ResponseResult<T>>) => {
+      return {
+        message: error.response?.data?.message || 'Something wrong',
+        success: false
+      }
+    })
+}
+
+export const getAxios = async <T, D = undefined>(
+  url: string,
+  config?: AxiosRequestConfig<D>
+): Promise<ResponseResult<T>> => {
+
+  //todo: need add app check firebase to request
+  return await axios
+    .get<ResponseResult<T>, AxiosResponse<ResponseResult<T>>, D>(url, {
+      ...config,
+      headers: {
+        ...config?.headers,
+      }
+    })
+    .then(res => {
+      return res.data
+    })
+    .catch((error: AxiosError<ResponseResult<T>>) => {
+      return {
+        message: error.response?.data?.message || 'Something wrong',
+        success: false
+      }
+    })
+}
