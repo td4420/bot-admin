@@ -8,6 +8,9 @@ import { GetServerSideProps } from 'next/types'
 import { getAxios } from 'src/fetcher'
 import { Schedule } from '@prisma/client'
 import ListSchedule from 'src/components/schedule/ListSchedule'
+import { Box, Button } from '@mui/material'
+import { useRouter } from 'next/router'
+import { SCHEDULE_PAGE } from 'src/utils/const'
 
 type Props = {
   schedules: Schedule[]
@@ -35,11 +38,18 @@ export const getServerSideProps: GetServerSideProps<Props> = async context => {
 }
 
 const ScheduleTable = ({schedules}: Props) => {
+  const router = useRouter()
+  const handleClick = () => {
+    router.push(`${SCHEDULE_PAGE}/new`)
+  }
 
   return (
     <ApexChartWrapper>
       <Grid container spacing={6}>
         <Grid item xs={12}>
+          <Box mb={5} display={'flex'} justifyContent={'flex-end'}>
+            <Button onClick={handleClick} variant='contained'>Create new schedule</Button>
+          </Box>
           <ListSchedule schedules={schedules}/>
         </Grid>
       </Grid>

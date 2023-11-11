@@ -26,7 +26,6 @@ const statusObj: StatusObj = {
 }
 
 const ListSchedule = ({schedules}: Props) => {
-  console.log(schedules)
   const columns: GridColDef[] = [
     {
       field: 'id',

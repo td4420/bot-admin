@@ -6,6 +6,7 @@ import Card from '@mui/material/Card'
 // ** Types Imports
 import { Controller, useForm } from 'react-hook-form'
 import { ToastContainer, toast } from 'react-toastify'
+import 'react-toastify/dist/ReactToastify.css';
 import * as yup from 'yup'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { Conversation, Schedule } from '@prisma/client'
@@ -48,8 +49,6 @@ const CreateAndEditForm = ({schedule, conversations}: Props) => {
     months: yup.array().of(yup.number().required("This is required field")).nullable(),
     dayOfWeeks: yup.array().of(yup.number().required("This is required field")).nullable()
   })
-
-  console.log(schedule)
 
   const router = useRouter();
 
@@ -110,8 +109,6 @@ const CreateAndEditForm = ({schedule, conversations}: Props) => {
         toast.error('Something wrong')
       }
   }
-
-  console.log(errors)
 
   return (
     <Card>
@@ -301,7 +298,7 @@ const CreateAndEditForm = ({schedule, conversations}: Props) => {
             )
           }
           <Button fullWidth size='large' type='submit' variant='contained' sx={{ mb: 7, mt: 5 }}>
-            Login
+            Save
           </Button>
         </form>
       </Box>

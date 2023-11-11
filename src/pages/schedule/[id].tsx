@@ -10,7 +10,7 @@ import CreateAndEditForm, { CustomScheduleType } from 'src/components/schedule/C
 import { Conversation } from '@prisma/client'
 
 type Props = {
-  schedule?: CustomScheduleType
+  schedule?: CustomScheduleType | null
   conversations: Conversation[]
 }
 
@@ -57,7 +57,7 @@ const CreateAndEditPage = ({schedule, conversations}: Props) => {
     <ApexChartWrapper>
       <Grid container spacing={6}>
         <Grid item xs={12}>
-          <CreateAndEditForm schedule={schedule} conversations={conversations}/>
+          <CreateAndEditForm schedule={schedule ?? undefined} conversations={conversations}/>
         </Grid>
       </Grid>
     </ApexChartWrapper>
