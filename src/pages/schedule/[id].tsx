@@ -8,6 +8,7 @@ import { GetServerSideProps } from 'next/types'
 import { getAxios } from 'src/fetcher'
 import CreateAndEditForm, { CustomScheduleType } from 'src/components/schedule/CreateAndEditForm'
 import { Conversation } from '@prisma/client'
+import Title from 'src/components/Title'
 
 type Props = {
   schedule?: CustomScheduleType | null
@@ -55,6 +56,7 @@ export const getServerSideProps: GetServerSideProps<Props> = async context => {
 const CreateAndEditPage = ({schedule, conversations}: Props) => {
   return (
     <ApexChartWrapper>
+      <Title title={`${schedule ? 'Edit' : 'Create'} Schedule`}/>
       <Grid container spacing={6}>
         <Grid item xs={12}>
           <CreateAndEditForm schedule={schedule ?? undefined} conversations={conversations}/>

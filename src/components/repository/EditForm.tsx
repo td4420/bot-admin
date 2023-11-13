@@ -4,13 +4,13 @@ import Box from '@mui/material/Box'
 import Card from '@mui/material/Card'
 
 // ** Types Imports
-import { Conversation, Repository, Schedule } from '@prisma/client'
+import { Repository } from '@prisma/client'
 import { useRouter } from 'next/router'
 import { Controller, useForm } from 'react-hook-form'
 import { ToastContainer, toast } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import { postAxios } from 'src/fetcher'
-import { SCHEDULE_PAGE } from 'src/utils/const'
+import { REPOSITORY_PAGE } from 'src/utils/const'
 
 export type CustomScheduleType = {
   id?: number,
@@ -27,64 +27,35 @@ export type CustomScheduleType = {
 }
 
 type Props = {
-  schedule?: CustomScheduleType,
-  conversations: Conversation[]
+  repository: Repository
 }
 
-const CreateAndEditForm = ({schedule, conversations}: Props) => {
+const RepositoryEditForm = ({repository}: Props) => {
   const router = useRouter();
 
   const {
     control,
-    handleSubmit,
-    setValue
+    handleSubmit
   } = useForm<Repository>({
     mode: 'onBlur',
-    defaultValues: schedule
+    defaultValues: repository
   })
 
-  const handleData = (field: any, value: string) => {
-    if (!value) {
-      setValue(field, [])
+  const onSubmit = async (data: Repository) => {
+    const postUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/repositories/update/${repository.id}`
+    const body = {
+      token: data.accessToken
+    }
+
+    const {success} = await postAxios(postUrl, body)
+
+    if (success) {
+      router.push(`${REPOSITORY_PAGE}/${repository.id}`).then(() => {
+        toast.success(`Update repository success`)
+      })
     } else {
-      setValue(field, value.split(',').map(Number).filter(item => !isNaN(item)))
+      toast.error('Something wrong')
     }
-  }
-
-  const handleDataSubmit = (data: CustomScheduleType) => {
-    return {
-      ...data,
-      isActive: data.isActive ? data.isActive : undefined,
-      minutes: data.minutes ? data.minutes : undefined,
-      hours: data.hours ? data.hours : undefined,
-      dayOfMonths: data.dayOfMonths ? data.dayOfMonths : undefined,
-      months: data.months ? data.months : undefined,
-      dayOfWeeks: data.dayOfWeeks ? data.dayOfWeeks : undefined
-    }
-  }
-
-  const onSubmit = async (data: CustomScheduleType) => {
-    const isUpdate = !!schedule
-    const postUrl = isUpdate ? `${process.env.NEXT_PUBLIC_API_DOMAIN}/crons/update` : `${process.env.NEXT_PUBLIC_API_DOMAIN}/crons/create`
-
-    const body = isUpdate ? {
-      id: schedule.id,
-      data: {
-        ...handleDataSubmit(data)
-      }
-    } : {
-      data: {
-        ...handleDataSubmit(data)
-      }
-    }
-    const {success, data: result} = await postAxios(postUrl, body)
-      if (success) {
-        router.push(`${SCHEDULE_PAGE}/${(result as Schedule).id}`).then(() => {
-          toast.success(`${isUpdate ? 'Update' : 'Create'} new schedule success`)
-        })
-      } else {
-        toast.error('Something wrong')
-      }
   }
 
   return (
@@ -93,40 +64,37 @@ const CreateAndEditForm = ({schedule, conversations}: Props) => {
       <Box m={5}>
         <form noValidate autoComplete='off' onSubmit={handleSubmit(data => onSubmit(data))}>
           <FormControl fullWidth sx={{ mb: 4 }}>
-            <Box display="flex" flexDirection={"row"} alignItems={"center"}>
-              <FormLabel component='legend'>
-                Repository full name
-              </FormLabel>
-              <Controller
-                name='fullName'
-                control={control}
-                render={({ field }) =>
-                <TextField
-                  {...field}
-                  type='string'
-                  disabled
-                />
-              }
+            <FormLabel component='legend'>
+              Repository full name
+            </FormLabel>
+            <Controller
+              name='fullName'
+              control={control}
+              render={({ field }) =>
+              <TextField
+                {...field}
+                type='string'
+                disabled
               />
-            </Box>
+            }
+          />
           </FormControl>
           <FormControl fullWidth sx={{ mb: 4 }}>
-            <Box display="flex" flexDirection={"row"} alignItems={"center"}>
-              <FormLabel component='legend'>
-                Access token
-              </FormLabel>
-              <Controller
-                name='accessToken'
-                control={control}
-                render={({ field }) =>
-                <TextField
-                  {...field}
-                  type='string'
-                  disabled
-                />
-              }
+            <FormLabel component='legend'>
+              Access token
+            </FormLabel>
+            <Controller
+              name='accessToken'
+              control={control}
+              render={({ field }) =>
+              <TextField
+                {...field}
+                rows={3}
+                multiline
+                type='string'
               />
-            </Box>
+            }
+            />
           </FormControl>
           <Button fullWidth size='large' type='submit' variant='contained' sx={{ mb: 7, mt: 5 }}>
             Save
@@ -137,4 +105,4 @@ const CreateAndEditForm = ({schedule, conversations}: Props) => {
   )
 }
 
-export default CreateAndEditForm
+export default RepositoryEditForm

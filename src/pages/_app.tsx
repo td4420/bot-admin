@@ -31,8 +31,10 @@ import 'react-perfect-scrollbar/dist/css/styles.css'
 
 // ** Global css styles
 import auth from 'src/configs/firebase'
-import { LOGIN_PAGE } from 'src/utils/const'
+import { ACCESS_TOKEN, LOGIN_PAGE } from 'src/utils/const'
 import '../../styles/globals.css'
+import { User } from 'firebase/auth'
+import { deleteCookie, setCookie } from 'cookies-next'
 
 // ** Extend App Props with Emotion
 type ExtendedAppProps = AppProps & {
@@ -80,6 +82,17 @@ const App = (props: ExtendedAppProps) => {
       }
     }
   })
+
+  const onIdTokenChanged = async (user: User | null) => {
+    if (user) {
+      const token = await user.getIdToken()
+      setCookie(ACCESS_TOKEN, token)
+    } else {
+      deleteCookie(ACCESS_TOKEN)
+    }
+  }
+
+  auth.onIdTokenChanged(onIdTokenChanged)
 
   // Variables
   const getLayout = Component.getLayout ?? (page => <UserLayout>{page}</UserLayout>)

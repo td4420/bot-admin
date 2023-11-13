@@ -77,7 +77,6 @@ const CreateAndEditForm = ({schedule, conversations}: Props) => {
   const handleDataSubmit = (data: CustomScheduleType) => {
     return {
       ...data,
-      isActive: data.isActive ? data.isActive : undefined,
       minutes: data.minutes ? data.minutes : undefined,
       hours: data.hours ? data.hours : undefined,
       dayOfMonths: data.dayOfMonths ? data.dayOfMonths : undefined,
@@ -101,13 +100,13 @@ const CreateAndEditForm = ({schedule, conversations}: Props) => {
       }
     }
     const {success, data: result} = await postAxios(postUrl, body)
-      if (success) {
-        router.push(`${SCHEDULE_PAGE}/${(result as Schedule).id}`).then(() => {
-          toast.success(`${isUpdate ? 'Update' : 'Create'} new schedule success`)
-        })
-      } else {
-        toast.error('Something wrong')
-      }
+    if (success) {
+      router.push(`${SCHEDULE_PAGE}/${(result as Schedule).id}`).then(() => {
+        toast.success(`${isUpdate ? 'Update' : 'Create new'} schedule success`)
+      })
+    } else {
+      toast.error('Something wrong')
+    }
   }
 
   return (

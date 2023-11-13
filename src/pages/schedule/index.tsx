@@ -11,6 +11,7 @@ import ListSchedule from 'src/components/schedule/ListSchedule'
 import { Box, Button } from '@mui/material'
 import { useRouter } from 'next/router'
 import { SCHEDULE_PAGE } from 'src/utils/const'
+import Title from 'src/components/Title'
 
 type Props = {
   schedules: Schedule[]
@@ -45,6 +46,7 @@ const ScheduleTable = ({schedules}: Props) => {
 
   return (
     <ApexChartWrapper>
+      <Title title={'List Schedule'}/>
       <Grid container spacing={6}>
         <Grid item xs={12}>
           <Box mb={5} display={'flex'} justifyContent={'flex-end'}>

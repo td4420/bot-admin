@@ -24,7 +24,6 @@ export const postAxios = async <T, D = undefined>(
   config?: AxiosRequestConfig<D>
 ): Promise<ResponseResult<T>> => {
 
-  //todo: need add app check firebase to request
   return await axios
     .post<ResponseResult<T>, AxiosResponse<ResponseResult<T>>, D>(url, data, {
       ...config,
@@ -48,12 +47,11 @@ export const getAxios = async <T, D = undefined>(
   config?: AxiosRequestConfig<D>
 ): Promise<ResponseResult<T>> => {
 
-  //todo: need add app check firebase to request
   return await axios
     .get<ResponseResult<T>, AxiosResponse<ResponseResult<T>>, D>(url, {
       ...config,
       headers: {
-        ...config?.headers,
+        ...config?.headers
       }
     })
     .then(res => {
