@@ -1,4 +1,5 @@
 import axios, { AxiosError, AxiosRequestConfig, AxiosResponse } from 'axios'
+import auth from 'src/configs/firebase'
 
 export type ResponseResult<T> = {
   success: boolean
@@ -23,12 +24,23 @@ export const postAxios = async <T, D = undefined>(
   data?: D,
   config?: AxiosRequestConfig<D>
 ): Promise<ResponseResult<T>> => {
+  const currentUser = auth.currentUser
+
+  if (!currentUser) {
+    return {
+      message: 'User not login',
+      success: false
+    }
+  }
+
+  const token = await currentUser.getIdToken()
 
   return await axios
     .post<ResponseResult<T>, AxiosResponse<ResponseResult<T>>, D>(url, data, {
       ...config,
       headers: {
         ...config?.headers,
+        Authorization: `Bearer ${token}`
       }
     })
     .then(res => {

@@ -31,7 +31,9 @@ const DashboardTable = ({conversations}: Props) => {
   const [rows, setRows] = useState<Conversation[]>(conversations)
 
   const toggleActive = async (conversationId: string, active: boolean) => {
+    const loading = toast.loading('Loading')
     const {success, data} = await postAxios(`${process.env.NEXT_PUBLIC_API_DOMAIN}/conversations/status`, {conversationId, active})
+    toast.dismiss(loading)
     if (success) {
       setRows(data as Conversation[])
       toast.success('Update status conversation success.')
