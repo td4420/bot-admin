@@ -40,7 +40,7 @@ const Dashboard = ({conversations}: Props) => {
 
   return (
     <ApexChartWrapper>
-      <Title title={'List Repository'}/>
+      <Title title={'Conversations'}/>
       <Grid container spacing={6}>
         <Grid item xs={12}>
           <Table conversations={conversations}/>
