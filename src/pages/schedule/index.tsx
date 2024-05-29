@@ -22,7 +22,7 @@ export const getServerSideProps: GetServerSideProps<Props> = async context => {
     headers: { Authorization: `Bearer ${context.req.cookies.accessToken}` }
   }
 
-  const {success, data} = await getAxios(`${process.env.NEXT_PUBLIC_API_DOMAIN}/crons`, config)
+  const { success, data } = await getAxios(`${process.env.NEXT_PUBLIC_API_DOMAIN}/crons`, config)
   if (!success) {
     return {
       props: {
@@ -38,7 +38,7 @@ export const getServerSideProps: GetServerSideProps<Props> = async context => {
   }
 }
 
-const ScheduleTable = ({schedules}: Props) => {
+const ScheduleTable = ({ schedules }: Props) => {
   const router = useRouter()
   const handleClick = () => {
     router.push(`${SCHEDULE_PAGE}/new`)
@@ -46,13 +46,15 @@ const ScheduleTable = ({schedules}: Props) => {
 
   return (
     <ApexChartWrapper>
-      <Title title={'List Schedule'}/>
+      <Title title={'List Schedule'} />
       <Grid container spacing={6}>
         <Grid item xs={12}>
           <Box mb={5} display={'flex'} justifyContent={'flex-end'}>
-            <Button onClick={handleClick} variant='contained'>Create new schedule</Button>
+            <Button onClick={handleClick} variant='contained'>
+              Create new schedule
+            </Button>
           </Box>
-          <ListSchedule schedules={schedules}/>
+          <ListSchedule schedules={schedules} />
         </Grid>
       </Grid>
     </ApexChartWrapper>
